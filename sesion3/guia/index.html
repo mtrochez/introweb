@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practiquemos: flex-direction y flex-wrap</title>
+<style>
+  :root{
+    --azul:#69CBE1; --verde:#33602C; --verde2:#8DC63F; --rosa:#E22F6B;
+    --morado:#6752A0; --crema:#F7F5EE; --tinta:#23291F; --gris:#6b7566;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh; display:flex; flex-direction:column;
+    background:var(--crema); color:var(--tinta);
+    font-family:'Segoe UI', system-ui, sans-serif;
+  }
+  header{
+    background:var(--verde); color:#fff; padding:18px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  header .brand{font-weight:700; font-size:15px; letter-spacing:.02em;}
+  header .brand small{display:block; font-weight:400; opacity:.85; font-size:12px;}
+  main{flex:1; display:flex; flex-direction:column; justify-content:center; padding:28px 6vw 8px;}
+  .eyebrow{color:var(--rosa); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:14px;}
+  h1{font-size:clamp(26px,3.4vw,40px); margin:6px 0 8px; color:var(--verde);}
+  .sub{font-size:clamp(15px,1.6vw,19px); color:var(--gris); max-width:900px; margin-bottom:22px;}
+  .steps{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
+    max-width:1100px;
+  }
+  .step{
+    background:#fff; border-radius:14px; padding:18px 20px;
+    border-left:8px solid var(--accent); box-shadow:0 2px 10px rgba(0,0,0,.06);
+  }
+  .step .n{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff;
+    font-weight:700; margin-bottom:8px; font-size:15px;
+  }
+  .step h3{margin:2px 0 6px; font-size:18px; color:var(--tinta);}
+  .step code{
+    background:#F0EEE5; padding:2px 7px; border-radius:6px; font-size:14px;
+    color:var(--morado); font-family:'Consolas','Courier New',monospace;
+  }
+  .step p{margin:0; font-size:14.5px; color:#3c4536; line-height:1.45;}
+  .step.bonus{border-left-style:dashed; background:#FBFAF4;}
+  footer{
+    margin-top:20px; padding:14px 6vw 20px; display:flex; gap:22px; flex-wrap:wrap;
+    align-items:center; border-top:2px dashed #d8d4c4;
+  }
+  .tip{
+    display:flex; align-items:flex-start; gap:10px; font-size:14px; color:var(--gris);
+    max-width:520px;
+  }
+  .tip b{color:var(--verde);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Universidad de Córdoba · CINTIA<small>Técnico Profesional en Programación Web</small></div>
+  <div class="brand" style="text-align:right;">Profesora: Ing. Mónica Trochez</div>
+</header>
+
+<main>
+  <span class="eyebrow">Practiquemos juntos</span>
+  <h1>Dos propiedades nuevas de Flexbox</h1>
+  <p class="sub">Abre el archivo <code>Ejemplo_FlexDirection_Wrap.html</code> en VS Code o Acode y ábrelo con Live Server (o la vista previa). Ya tiene <code>display: flex</code> aplicado — vamos a probar dos propiedades nuevas, un paso a la vez.</p>
+
+  <div class="steps">
+    <div class="step" style="--accent:var(--rosa);">
+      <span class="n">1</span>
+      <h3>Observa el problema</h3>
+      <p>Las cajas no caben todas en una sola fila y se salen del contenedor. Antes de tocar nada: ¿qué crees que pasaría si las acomodáramos en columna en vez de en fila?</p>
+    </div>
+    <div class="step" style="--accent:var(--azul);">
+      <span class="n">2</span>
+      <h3>flex-direction: column</h3>
+      <p>Busca la línea comentada <code>/* PASO 1 */</code> en el CSS y descoméntala. Guarda y mira el resultado — ¿acertaste tu predicción?</p>
+    </div>
+    <div class="step" style="--accent:var(--morado);">
+      <span class="n">3</span>
+      <h3>Vuelve a fila, y prueba flex-wrap</h3>
+      <p>Comenta de nuevo esa línea (vuelve a fila) y descomenta la del <code>/* PASO 2 */</code>: <code>flex-wrap: wrap</code>. ¿En qué se ve diferente del resultado del paso 2?</p>
+    </div>
+    <div class="step bonus" style="--accent:var(--verde2);">
+      <span class="n">★</span>
+      <h3>Si te sobra tiempo</h3>
+      <p>Abre tu propia página de intereses (Entrega 2) y agrégale <code>flex-wrap: wrap</code> a tu contenedor — mira si cambia algo al achicar la ventana del navegador.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="tip">🔎 <span><b>Recuerda:</b> por defecto, Flexbox acomoda las cajas en fila (<code>row</code>) y NO las deja pasar a una nueva línea (<code>nowrap</code>) — por eso se salen del contenedor hasta que cambiamos una de las dos cosas.</span></div>
+  <div class="tip">💡 <span><b>¿Cuándo usar cada una?</b> <code>flex-direction: column</code> cuando quieres una lista vertical; <code>flex-wrap: wrap</code> cuando quieres mantener la fila pero permitir varias líneas si no caben.</span></div>
+</footer>
+
+</body>
+</html>
